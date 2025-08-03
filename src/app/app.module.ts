@@ -9,6 +9,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
 import { ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { CookieService } from 'ngx-cookie-service';
 
 @NgModule({
   declarations: [AppComponent, HomeComponent],
@@ -17,13 +19,14 @@ import { ReactiveFormsModule } from '@angular/forms';
     RouterOutlet,
     AppRoutingModule,
     //primeng
-    ReactiveFormsModule,
     CardModule,
     InputTextModule,
     ButtonModule,
     ToastModule,
+    ReactiveFormsModule,
+    HttpClientModule,
   ],
-  providers: [],
+  providers: [CookieService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

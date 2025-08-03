@@ -1,0 +1,52 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="flex justify-content-center align-content-center text-align-center">
+      <form *ngIf="loginCardIsActive; else elseBlock" [formGroup]="loginForm" (ngSubmit)="onSubmitLoginForm()">
+        <p-card styleClass="mt-6 padding-58" header="Login" subheader="Faça login com sua conta existente!">
+          <div class="flex justify-content-center align-content-center text-align-center">
+            <input type="email" pInputText placeholder="email" formControlName="email">
+          </div>
+          <div class="flex justify-content-center align-content-center text-align-center mt-3">
+            <input type="text" pInputText placeholder="senha" formControlName="password">
+          </div>
+
+          <div class="card flex justify-content-center align-content-center text-align-center mt-5">
+            <button type="submit" pButton pRipple label="Login" [disabled]="!loginForm.valid"></button>
+          </div>
+
+          <span class="flex justify-content-center align-content-center text-align-center mt-3 text-gray-600 font-semibold cursor-pointer" (click)="loginCardIsActive = !loginCardIsActive">Criar Conta</span>
+
+        </p-card>
+
+      </form>
+
+      <ng-template #elseBlock>
+        <form [formGroup]="signUpForm" (ngSubmit)="onSubmitSignUpForm()">
+          <p-card styleClass="mt-6" header="Criar Conta" subheader="Crie já a sua conta gratuitamente!">
+            <div class="flex justify-content-center align-content-center text-align-center">
+              <input type="text" pInputText placeholder="nome" formControlName="name">
+            </div>
+            <div class="flex justify-content-center align-content-center text-align-center mt-3">
+              <input type="email" pInputText placeholder="email" formControlName="email">
+            </div>
+            <div class="flex justify-content-center align-content-center text-align-center mt-3">
+              <input type="text" pInputText placeholder="senha" formControlName="password">
+            </div>
+
+            <div class="card flex justify-content-center align-content-center text-align-center mt-5">
+              <button type="submit" pButton pRipple label="Criar Conta" [disabled]="!signUpForm.valid"></button>
+            </div>
+
+            <span class="flex justify-content-center align-content-center text-align-center mt-3 text-gray-600 font-semibold cursor-pointer" (click)="loginCardIsActive = !loginCardIsActive">Fazer login
+            </span>
+
+          </p-card>
+
+        </form>
+      </ng-template>
+
+    </div>
+
+  </div>
+
+</div>
